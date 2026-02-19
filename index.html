@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Profesional | Programación & Educación</title>
+    <meta name="description" content="Portafolio profesional multidisciplinario - Programación, Entrenamiento Táctico y Educación">
+    <link rel="stylesheet" href="estilo1.css">
+</head>
+<body>
+    <!-- PARTÍCULAS DE FONDO -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <!-- EFECTO GLOW AMBIENTAL -->
+    <div class="ambient-glow"></div>
+    
+    <div class="container">
+        <div class="profile-header">
+            <!-- LOGO PROFESIONAL NILTON -->
+            <div class="professional-logo">
+                <div class="logo-code">
+                    <span class="bracket-left">&lt;</span>
+                    <span class="logo-name">NILTON</span>
+                    <span class="bracket-right">/&gt;</span>
+                </div>
+                <div class="logo-subtitle">TACTICAL DEVELOPER</div>
+            </div>
+            
+            <h1 class="name">Portafolio Profesional</h1>
+            <p class="tagline">Desarrollador • Educador</p>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring pulse-ring-2"></div>
+        </div>
+        
+        <ul class="menu">
+            <div class="menutogle"><ion-icon name="apps-outline"></ion-icon></div>
+            
+            <!-- INICIO/ABOUT -->
+            <li style="--i:0;--clr:#2563eb;">
+                <a href="#about"><ion-icon name="person-circle-outline"></ion-icon></a>
+            </li>
+            
+            <!-- PROGRAMACIÓN -->
+            <li style="--i:1;--clr:#059669;">
+                <a href="#programming"><ion-icon name="code-slash-outline"></ion-icon></a>
+            </li>
+            
+            <!-- ENTRENAMIENTO TÁCTICO -->
+            <li style="--i:2;--clr:#dc2626;">
+                <a href="#tactical"><ion-icon name="shield-checkmark-outline"></ion-icon></a>
+            </li>
+            
+            <!-- VIDEOS EDUCATIVOS -->
+            <li style="--i:3;--clr:#7c3aed;">
+                <a href="#videos"><ion-icon name="play-circle-outline"></ion-icon></a>
+            </li>
+            
+            <!-- CURSOS/ENSEÑANZA -->
+            <li style="--i:4;--clr:#ea580c;">
+                <a href="#courses"><ion-icon name="school-outline"></ion-icon></a>
+            </li>
+            
+            <!-- PORTAFOLIO/PROYECTOS -->
+            <li style="--i:5;--clr:#0891b2;">
+                <a href="#portfolio"><ion-icon name="folder-open-outline"></ion-icon></a>
+            </li>
+            
+            <!-- CERTIFICACIONES -->
+            <li style="--i:6;--clr:#059669;">
+                <a href="#certificates"><ion-icon name="ribbon-outline"></ion-icon></a>
+            </li>
+            
+            <!-- CONTACTO -->
+            <li style="--i:7;--clr:#be185d;">
+                <a href="#contact"><ion-icon name="mail-outline"></ion-icon></a>
+            </li> 
+        </ul>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        let menutogle = document.querySelector('.menutogle');
+        let menu = document.querySelector('.menu');
+        
+        menutogle.onclick = function(){
+            menu.classList.toggle('active');
+        }
+    </script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const registration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('✅ Service Worker registrado:', registration);
+                    
+                    // Mostrar notificación de instalación disponible
+                    if (registration.waiting) {
+                        showUpdateNotification();
+                    }
+                    
+                    registration.addEventListener('updatefound', () => {
+                        const newWorker = registration.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                showUpdateNotification();
+                            }
+                        });
+                    });
+                    
+                } catch (error) {
+                    console.log('❌ Error al registrar Service Worker:', error);
+                }
+            });
+        }
+        
+        // Mostrar prompt de instalación PWA
+        let installPrompt = null;
+        
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            installPrompt = event;
+            showInstallButton();
+        });
+        
+        function showInstallButton() {
+            // Crear botón de instalación dinámico
+            const installBtn = document.createElement('div');
+            installBtn.id = 'install-btn';
+            installBtn.innerHTML = `
+                <button onclick="installPWA()" style="
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 1000;
+                    background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+                    color: white;
+                    border: none;
+                    padding: 15px 20px;
+                    border-radius: 50px;
+                    cursor: pointer;
+                    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+                    backdrop-filter: blur(10px);
+                    font-weight: 600;
+                    font-size: 14px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    animation: pulse 2s infinite;
+                ">
+                    📱 Instalar App
+                </button>
+                <style>
+                    @keyframes pulse {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                    }
+                </style>
+            `;
+            document.body.appendChild(installBtn);
+        }
+        
+        async function installPWA() {
+            if (installPrompt) {
+                installPrompt.prompt();
+                const result = await installPrompt.userChoice;
+                
+                if (result.outcome === 'accepted') {
+                    console.log('✅ PWA instalada correctamente!');
+                    // Remover botón de instalación
+                    const btn = document.getElementById('install-btn');
+                    if (btn) btn.remove();
+                } else {
+                    console.log('❌ Instalación cancelada por el usuario');
+                }
+                installPrompt = null;
+            }
+        }
+        
+        function showUpdateNotification() {
+            // Crear notificación de actualización
+            const updateNotif = document.createElement('div');
+            updateNotif.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 1000;
+                    background: rgba(59, 130, 246, 0.95);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 15px;
+                    backdrop-filter: blur(10px);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                    max-width: 300px;
+                    animation: slideInRight 0.5s ease-out;
+                ">
+                    <div style="margin-bottom: 10px; font-weight: 600;">
+                        🔄 Actualización Disponible
+                    </div>
+                    <div style="margin-bottom: 15px; font-size: 14px; opacity: 0.9;">
+                        Nueva versión del portfolio disponible!
+                    </div>
+                    <button onclick="updatePWA()" style="
+                        background: white;
+                        color: #3b82f6;
+                        border: none;
+                        padding: 8px 15px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-weight: 600;
+                        margin-right: 10px;
+                    ">
+                        Actualizar
+                    </button>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: transparent;
+                        color: white;
+                        border: 1px solid rgba(255, 255, 255, 0.3);
+                        padding: 8px 15px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                    ">
+                        Después
+                    </button>
+                </div>
+                <style>
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                </style>
+            `;
+            document.body.appendChild(updateNotif);
+        }
+        
+        function updatePWA() {
+            if (navigator.serviceWorker.controller) {
+                navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+                window.location.reload();
+            }
+        }
+        
+        // Analytics offline/online
+        window.addEventListener('online', () => {
+            console.log('🌐 Conexión restaurada');
+            // Opcional: mostrar notificación de conexión restaurada
+        });
+        
+        window.addEventListener('offline', () => {
+            console.log('📱 Modo offline activo');
+            // Opcional: mostrar notificación de modo offline
+        });
+    </script>
+    
+</body>
+</html>
